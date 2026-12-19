@@ -1,8 +1,8 @@
-.actions .arxiv{color:white;border-color:#b31b1b;background:#b31b1b;padding-inline:26px;cursor:default;text-decoration:none}
+.actions .arxiv{color:white;border-color:#b31b1b;background:#b31b1b;cursor:default;text-decoration:none}
 .actions .arxiv:hover{background:#b31b1b}
 .actions .github{color:#fff;background:#24292f;border-color:#24292f}
 .actions .github:hover{background:#393f46}
-.actions .github img{filter:invert(1);width:20px}
+.actions .arxiv img,.actions .github img{filter:invert(1);width:20px}
 .actions .hf{color:#212631;background:#ffda58;border-color:#f5ca3e}
 .actions .hf:hover{background:#ffe58c}
 .actions .hf img{width:25px}
@@ -43,7 +43,7 @@
  .method-tools{order:2}
  .actions{gap:6px;flex-wrap:wrap}
  .actions a,.actions .arxiv{padding:7px 11px;gap:5px;font-size:13px}
- .actions .github img{width:17px}.actions .hf img{width:21px}
+ .actions .arxiv img,.actions .github img{width:17px}.actions .hf img{width:21px}
  .visual{padding:4px 4px 0;border-radius:9px}
  #drawing{overflow:auto;display:block;aspect-ratio:auto}
  .timeline{font-size:12px;margin:4px;padding:8px 0}
