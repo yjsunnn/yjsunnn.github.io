@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOVR: Effective Vision-Only Video Restoration</title>
+<meta name="description" content="Compare one-step video restoration across three levels of motion. VOVR uses visual cues from the input video without text prompts.">
+<meta property="og:title" content="VOVR: Effective Vision-Only Video Restoration">
+<meta property="og:image" content="https://yjsunnn.github.io/VOVR-project/media/poster.jpg">
+<link rel="icon" href="media/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="page.js"></script>
+</head>
+<body id="top">
+<nav aria-label="Project">
+<a href="#top" aria-label="VOVR home"><img src="media/logo.svg" alt="VOVR"></a>
+<a href="#results">Results</a><a href="#demo">Video</a><a href="#method">Method</a><a href="#citation">Citation</a>
+</nav>
+<main>
+<header>
+<h1><em>VOVR:</em> Effective Vision-Only<br> Video Restoration</h1>
+<div class="authors"><a href="https://yjsunnn.github.io/">Yujing Sun<sup>1,2,*</sup></a>
+<a href="https://scholar.google.com/citations?user=A-U8zE8AAAAJ&amp;hl=zh-CN">Rongyuan Wu<sup>1,2,*</sup></a>
+<a href="https://scholar.google.com/citations?hl=zh-CN&amp;tzom=-480&amp;user=ZCDjTn8AAAAJ">Lingchen Sun<sup>1,2</sup></a>
+<a href="https://scholar.google.com/citations?user=wzdCc-QAAAAJ&amp;hl=en">Shuaizheng Liu<sup>1,2</sup></a>
+<a href="https://scholar.google.com.tw/citations?user=UX26wSMAAAAJ&amp;hl=en">Zhengqiang Zhang<sup>1,2</sup></a>
+<a href="https://www4.comp.polyu.edu.hk/~cslzhang">Lei Zhang<sup>1,2</sup></a></div>
+<p class="aff"><span><sup>1</sup>The Hong Kong Polytechnic University</span> <span><sup>2</sup>OPPO Research Institute</span></p>
+<div class="actions">
+<a class="primary" href="#demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></svg>Watch demo</a>
+<a href="https://huggingface.co/VCLab-PolyU/VOVR">Model weights <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<section id="results" aria-label="Interactive video comparisons">
+<div class="grid">
+<figure>
+  <div class="compare">
+    <video muted playsinline loop preload="none" src="media/pair10.mp4" poster="media/pair10.jpg" aria-hidden="true"></video>
+    <canvas width="624" height="464" aria-hidden="true"></canvas>
+    <span>Input</span><span>VOVR</span>
+    <i aria-hidden="true"><b>‹ ›</b></i>
+    <input type="range" min="0" max="100" value="46" aria-label="Foliage — percentage of input visible">
+  </div>
+  <figcaption>Foliage <small>Nearly static</small></figcaption>
+</figure>
+<figure>
+  <div class="compare">
+    <video muted playsinline loop preload="none" src="media/pair29.mp4" poster="media/pair29.jpg" aria-hidden="true"></video>
+    <canvas width="624" height="464" aria-hidden="true"></canvas>
+    <span>Input</span><span>VOVR</span>
+    <i aria-hidden="true"><b>‹ ›</b></i>
+    <input type="range" min="0" max="100" value="46" aria-label="Feathers — percentage of input visible">
+  </div>
+  <figcaption>Feathers <small>Small motion</small></figcaption>
+</figure>
+<figure>
+  <div class="compare">
+    <video muted playsinline loop preload="none" src="media/pair48.mp4" poster="media/pair48.jpg" aria-hidden="true"></video>
+    <canvas width="624" height="464" aria-hidden="true"></canvas>
+    <span>Input</span><span>VOVR</span>
+    <i aria-hidden="true"><b>‹ ›</b></i>
+    <input type="range" min="0" max="100" value="46" aria-label="License plates — percentage of input visible">
+  </div>
+  <figcaption>License plates <small>Large motion</small></figcaption>
+</figure>
+</div>
+<div class="bar"><span>Drag the divider to compare the input with VOVR.</span><button id="motion">Play previews</button></div>
+</section>
+<section class="reading" id="demo">
+<h2>Video comparison</h2>
+<p>Watch how each method handles fine leaves, overlapping feathers and lettering in motion. The six views show the same frames side by side.</p>
+<video id="full" controls loop playsinline muted preload="none" poster="media/poster.jpg" src="media/vovr.mp4" aria-label="Input, DOVE, DLoRAL, SeedVR2, FlashVSR and VOVR compared in three scenes"></video>
+<div class="bar"><span>1080p · 30 fps · 59 seconds</span><a href="media/vovr.mp4" download>Download MP4 ↓</a></div>
+</section>
+<section class="reading" id="method">
+<h2>How VOVR works</h2>
+<p>VOVR restores video in a single diffusion step. It uses the input frames to infer what objects look like and how they move, without requiring a text prompt.</p>
+<p>We train the diffusion transformer from scratch on visual data. A bidirectional video autoencoder uses both earlier and later frames to recover structure. DINOv2 features from an anchor frame provide semantic cues, while optical flow describes motion relative to that frame.</p>
+<a href="media/pipeline.svg" class="diagram" aria-label="Open the full-resolution architecture diagram"><img loading="lazy" src="media/pipeline.svg" width="1024" height="622" alt="The bidirectional autoencoder, semantic extractor and optical flow network condition the restoration transformer."></a>
+<p>For your own videos, start with <a href="https://huggingface.co/VCLab-PolyU/VOVR#quick-start">VOVR-Fast</a>. Add <code>--decoder fc</code> for finer details at a slower speed. For benchmark comparisons, use the <a href="https://huggingface.co/VCLab-PolyU/VOVR#reproduce-the-paper">paper checkpoints and evaluation settings</a>.</p>
+</section>
+<section class="reading" id="citation">
+<div class="bar"><h2>Citation</h2><button id="copy">Copy BibTeX</button></div>
+<pre><code id="bib">@misc{sun2026vovr,
+  title  = {{VOVR}: Effective Vision-Only Video Restoration},
+  author = {Sun, Yujing and Wu, Rongyuan and Sun, Lingchen and
+            Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
+  year   = {2026}
+}</code></pre>
+</section>
+</main>
+<footer><span>VOVR · The Hong Kong Polytechnic University &amp; OPPO Research Institute</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
