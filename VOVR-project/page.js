@@ -60,3 +60,6 @@ document.querySelector('#copy').onclick = async function() {
   }
   setTimeout(()=>this.textContent='Copy BibTeX',1800);
 };
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting && !full.paused) full.pause();
+}).observe(full);
