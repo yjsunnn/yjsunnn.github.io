@@ -45,7 +45,7 @@ document.addEventListener('visibilitychange',sync);
 full.onplay=sync;
 full.onpause=sync;
 new IntersectionObserver(([e])=>{ visible=e.isIntersecting; sync(); }).observe(document.querySelector('#results'));
-document.querySelector('.primary').onclick = () => full.play().catch(()=>{});
+
 document.querySelector('#copy').onclick = async function() {
   const bib=document.querySelector('#bib');
   try {

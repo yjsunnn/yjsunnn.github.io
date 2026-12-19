@@ -19,9 +19,6 @@ sup{font-size:.61em;margin-left:2px;margin-right:2px}
 .actions{gap:12px;justify-content:center}
 .actions a{display:flex;align-items:center;gap:9px;border:1px solid #c8d4df;color:var(--ink);font-size:15px;font-weight:600;line-height:22px;padding:10px 21px;border-radius:40px}
 .actions a:hover{background:#eaf5fa;text-decoration:none}
-.actions .primary{color:white;background:var(--ink);border-color:var(--ink)}
-.actions .primary:hover{background:var(--blue);border-color:var(--blue)}
-.actions svg{width:15px;height:15px}.actions span{font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 figure{margin:0;min-width:0}
 .compare{--pos:46%;aspect-ratio:624/464;position:relative;overflow:hidden;border-radius:12px;background:#eaf0f4;isolation:isolate}

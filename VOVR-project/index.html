@@ -8,8 +8,10 @@
 <meta property="og:title" content="VOVR: Effective Vision-Only Video Restoration">
 <meta property="og:image" content="https://yjsunnn.github.io/VOVR-project/media/poster.jpg">
 <link rel="icon" href="media/logo.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="page.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="page.js?v=2"></script>
+<link rel="stylesheet" href="method.css">
+<script defer src="method.js"></script>
 </head>
 <body id="top">
 <nav aria-label="Project">
@@ -27,8 +29,9 @@
 <a href="https://www4.comp.polyu.edu.hk/~cslzhang">Lei Zhang<sup>1,2</sup></a></div>
 <p class="aff"><span><sup>1</sup>The Hong Kong Polytechnic University</span> <span><sup>2</sup>OPPO Research Institute</span></p>
 <div class="actions">
-<a class="primary" href="#demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></svg>Watch demo</a>
-<a href="https://huggingface.co/VCLab-PolyU/VOVR">Model weights <span aria-hidden="true">↗</span></a>
+<a class="arxiv" role="link" aria-disabled="true" title="arXiv link coming soon">arXiv</a>
+<a class="github" href="https://github.com/yjsunnn/VOVR"><img src="media/github.svg" alt="">GitHub</a>
+<a class="hf" href="https://huggingface.co/VCLab-PolyU/VOVR"><img src="media/hf.svg" alt="">Hugging Face</a>
 </div>
 </header>
 <section id="results" aria-label="Interactive video comparisons">
@@ -39,9 +42,9 @@
     <canvas width="624" height="464" aria-hidden="true"></canvas>
     <span>Input</span><span>VOVR</span>
     <i aria-hidden="true"><b>‹ ›</b></i>
-    <input type="range" min="0" max="100" value="46" aria-label="Foliage — percentage of input visible">
+    <input type="range" min="0" max="100" value="46" aria-label="Plants — percentage of input visible">
   </div>
-  <figcaption>Foliage <small>Nearly static</small></figcaption>
+  <figcaption>Plants <small>Nearly static</small></figcaption>
 </figure>
 <figure>
   <div class="compare">
@@ -49,9 +52,9 @@
     <canvas width="624" height="464" aria-hidden="true"></canvas>
     <span>Input</span><span>VOVR</span>
     <i aria-hidden="true"><b>‹ ›</b></i>
-    <input type="range" min="0" max="100" value="46" aria-label="Feathers — percentage of input visible">
+    <input type="range" min="0" max="100" value="46" aria-label="Feather — percentage of input visible">
   </div>
-  <figcaption>Feathers <small>Small motion</small></figcaption>
+  <figcaption>Feather <small>Small motion</small></figcaption>
 </figure>
 <figure>
   <div class="compare">
@@ -59,9 +62,9 @@
     <canvas width="624" height="464" aria-hidden="true"></canvas>
     <span>Input</span><span>VOVR</span>
     <i aria-hidden="true"><b>‹ ›</b></i>
-    <input type="range" min="0" max="100" value="46" aria-label="License plates — percentage of input visible">
+    <input type="range" min="0" max="100" value="46" aria-label="Text — percentage of input visible">
   </div>
-  <figcaption>License plates <small>Large motion</small></figcaption>
+  <figcaption>Text <small>Large motion</small></figcaption>
 </figure>
 </div>
 <div class="bar"><span>Drag to compare input and VOVR.</span><button id="motion">Play previews</button></div>
@@ -73,10 +76,22 @@
 <div class="bar"><span>1080p · 30 fps · 59 seconds</span><a href="media/vovr.mp4" download>Download MP4 ↓</a></div>
 </section>
 <section class="reading" id="method">
+<div class="method-top">
 <h2>How VOVR works</h2>
-<p>VOVR restores video in a single diffusion step. It uses the input frames to infer what objects look like and how they move, without requiring a text prompt.</p>
-<p>We train the diffusion transformer from scratch on visual data. A bidirectional video autoencoder uses both earlier and later frames to recover structure. DINOv2 features from an anchor frame provide semantic cues, while optical flow describes motion relative to that frame.</p>
-<a href="media/pipeline.svg" class="diagram" aria-label="Open the full-resolution architecture diagram"><img loading="lazy" src="media/pipeline.svg" width="1024" height="622" alt="The bidirectional autoencoder, semantic extractor and optical flow network condition the restoration transformer."></a>
+<div class="method-tools">
+<button id="overview" aria-pressed="false">Full figure</button>
+<button id="play">Pause</button>
+<button id="restart" aria-label="Replay animation" title="Replay">↻</button>
+</div>
+</div>
+<p>VOVR uses the input video to recover structure, identify objects and track motion. We train the diffusion transformer from scratch on visual data, without text prompts.</p>
+<div id="walk">
+<div class="visual">
+<div id="drawing"><img src="media/pipeline.svg" alt="The VOVR pipeline, including the autoencoder comparison and the two token extractors."></div>
+<div class="timeline"><button id="zoom" aria-pressed="false">Zoom in</button><input type="range" aria-label="Animation time" id="time" min="0" step="0.01" value="0" max="32"><a href="media/pipeline.svg" target="_blank" rel="noopener">Paper figure ↗</a></div>
+</div>
+<div id="steps" aria-label="Method steps"></div>
+</div>
 <p>For your own videos, start with <a href="https://huggingface.co/VCLab-PolyU/VOVR#quick-start">VOVR-Fast</a>. Add <code>--decoder fc</code> for finer details at a slower speed. For benchmark comparisons, use the <a href="https://huggingface.co/VCLab-PolyU/VOVR#reproduce-the-paper">paper checkpoints and evaluation settings</a>.</p>
 </section>
 <section class="reading" id="citation">
