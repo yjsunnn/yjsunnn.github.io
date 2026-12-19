@@ -46,20 +46,6 @@ full.onplay=sync;
 full.onpause=sync;
 new IntersectionObserver(([e])=>{ visible=e.isIntersecting; sync(); }).observe(document.querySelector('#results'));
 
-document.querySelector('#copy').onclick = async function() {
-  const bib=document.querySelector('#bib');
-  try {
-    await navigator.clipboard.writeText(bib.textContent);
-    this.textContent='Copied!';
-  } catch {
-    const r=document.createRange();
-    r.selectNodeContents(bib);
-    getSelection().removeAllRanges();
-    getSelection().addRange(r);
-    this.textContent='Text selected';
-  }
-  setTimeout(()=>this.textContent='Copy BibTeX',1800);
-};
 new IntersectionObserver(([e]) => {
   if (!e.isIntersecting && !full.paused) full.pause();
 }).observe(full);

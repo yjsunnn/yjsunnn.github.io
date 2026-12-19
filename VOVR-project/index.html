@@ -6,17 +6,17 @@
 <title>VOVR: Effective Vision-Only Video Restoration</title>
 <meta name="description" content="Compare one-step video restoration across three levels of motion. VOVR uses visual cues from the input video without text prompts.">
 <meta property="og:title" content="VOVR: Effective Vision-Only Video Restoration">
-<meta property="og:image" content="https://yjsunnn.github.io/VOVR-project/media/poster.jpg">
+<meta property="og:image" content="https://yjsunnn.github.io/VOVR-project/media/poster.jpg?v=3">
 <link rel="icon" href="media/logo.svg">
 <link rel="stylesheet" href="style.css?v=2">
-<script defer src="page.js?v=2"></script>
-<link rel="stylesheet" href="method.css">
+<script defer src="page.js?v=3"></script>
+<link rel="stylesheet" href="method.css?v=3">
 <script defer src="method.js"></script>
 </head>
 <body id="top">
 <nav aria-label="Project">
 <a href="#top" aria-label="VOVR home"><img src="media/logo.svg" alt="VOVR"></a>
-<a href="#results">Results</a><a href="#demo">Video</a><a href="#method">Method</a><a href="#citation">Citation</a>
+<a href="#results">Results</a><a href="#demo">Video</a><a href="#method">Method</a>
 </nav>
 <main>
 <header>
@@ -72,7 +72,7 @@
 <section class="reading" id="demo">
 <h2>Video comparison</h2>
 <p>Watch how each method handles fine leaves, overlapping feathers and lettering in motion. The six views show the same frames side by side.</p>
-<video id="full" controls loop playsinline muted preload="none" poster="media/poster.jpg" src="media/vovr.mp4" aria-label="Input, DOVE, DLoRAL, SeedVR2, FlashVSR and VOVR compared in three scenes"></video>
+<video id="full" controls loop playsinline muted preload="none" poster="media/poster.jpg?v=3" src="media/vovr.mp4" aria-label="Input, DOVE, DLoRAL, SeedVR2, FlashVSR and VOVR compared in three scenes"></video>
 <div class="bar"><span>1080p · 30 fps · 59 seconds</span><a href="media/vovr.mp4" download>Download MP4 ↓</a></div>
 </section>
 <section class="reading" id="method">
@@ -92,16 +92,6 @@
 </div>
 <div id="steps" aria-label="Method steps"></div>
 </div>
-<p>For your own videos, start with <a href="https://huggingface.co/VCLab-PolyU/VOVR#quick-start">VOVR-Fast</a>. Add <code>--decoder fc</code> for finer details at a slower speed. For benchmark comparisons, use the <a href="https://huggingface.co/VCLab-PolyU/VOVR#reproduce-the-paper">paper checkpoints and evaluation settings</a>.</p>
-</section>
-<section class="reading" id="citation">
-<div class="bar"><h2>Citation</h2><button id="copy">Copy BibTeX</button></div>
-<pre><code id="bib">@misc{sun2026vovr,
-  title  = {{VOVR}: Effective Vision-Only Video Restoration},
-  author = {Sun, Yujing and Wu, Rongyuan and Sun, Lingchen and
-            Liu, Shuaizheng and Zhang, Zhengqiang and Zhang, Lei},
-  year   = {2026}
-}</code></pre>
 </section>
 </main>
 <footer><span>VOVR · The Hong Kong Polytechnic University &amp; OPPO Research Institute</span><a href="#top">Back to top ↑</a></footer>

@@ -43,9 +43,6 @@ h2{font-size:clamp(30px,3vw,40px);color:var(--ink);line-height:1.2}
 #full,.diagram img{display:block;width:100%;height:auto}
 #full{background:#111;aspect-ratio:16/9;border-radius:12px;margin-bottom:8px}
 .diagram{display:block;margin:30px 0}
-pre,code{background:#f3f6f9;font-size:.92em;border-radius:5px}
-p code{padding:2px 6px}
-pre{padding:24px;overflow:auto;border-radius:12px}
 footer{border-top:1px solid var(--line);padding:24px 0 36px}footer a{white-space:nowrap}
 @media(max-width:800px){
  nav{gap:16px;font-size:14px;height:62px}nav img{width:66px;margin-left:-10px}
