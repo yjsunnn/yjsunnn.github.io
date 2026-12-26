@@ -25,6 +25,7 @@ I am currently a PhD student in the Department of Computing at The Hong Kong Pol
 
 
 # 🔥 News
+- *2026-12* — We release **[VOVR](https://arxiv.org/abs/2612.37737)**, a vision-only video restoration model trained from scratch without text or pretrained T2I/T2V backbones. [Code](https://github.com/PolyU-VCLab/VOVR) / [Project Page](https://yjsunnn.github.io/VOVR-project/)
 - *2025-10* — Our paper **DLoRAL** has been accepted by **NeurIPS 2025**! 🎉
 - *2025-09* — I will join **VCLab** at PolyU and work alongside many outstanding PhD students 🎉.
 
@@ -40,6 +41,22 @@ I am currently a PhD student in the Department of Computing at The Hong Kong Pol
 [🔗 **Github**](https://github.com/yjsunnn/Awesome-video-super-resolution-diffusion) [💡 **Zhihu**](https://zhuanlan.zhihu.com/p/1959430260706744130)
 
 - A curated list of resources for Video Super-Resolution (VSR) using Diffusion Models, including methods, and datasets.
+</div>
+</div>
+
+
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='VOVR-project/media/poster.jpg' alt="VOVR video restoration comparisons" width="100%"></div></div>
+<div class='paper-box-text' markdown="1">
+
+[VOVR: Effective Vision-Only Video Restoration](https://arxiv.org/abs/2612.37737)
+
+**Yujing Sun**<sup>*</sup>, Rongyuan Wu<sup>*</sup>, Lingchen Sun, Shuaizheng Liu, Zhengqiang Zhang, Lei Zhang  
+<sup>*</sup> Equal contribution
+
+[🔗 **Github**](https://github.com/PolyU-VCLab/VOVR) [🌐 **Project Page**](https://yjsunnn.github.io/VOVR-project/) [🤗 **Weights**](https://huggingface.co/VCLab-PolyU/VOVR) [💡 **Zhihu**](https://zhuanlan.zhihu.com/p/2119105361252709642)
+
+- Train a vision-only video restoration model from scratch, without text conditioning or pretrained T2I/T2V diffusion backbones.
+- Use a bidirectional video autoencoder and visual priors from the input video for one-step restoration.
 </div>
 </div>
 
