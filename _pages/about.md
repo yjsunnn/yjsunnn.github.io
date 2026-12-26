@@ -45,7 +45,7 @@ I am currently a PhD student in the Department of Computing at The Hong Kong Pol
 </div>
 
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='VOVR-project/media/poster.jpg' alt="VOVR video restoration comparisons" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">arXiv 2026</div><img src='VOVR-project/media/pipeline.svg' alt="VOVR framework" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [VOVR: Effective Vision-Only Video Restoration](https://arxiv.org/abs/2612.37737)
